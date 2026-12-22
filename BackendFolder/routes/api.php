@@ -3,6 +3,7 @@
 
 use App\Http\Controllers\Api\AIModelController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ConversationController;
 use App\Http\Controllers\Api\ProjectController;
 use App\Http\Controllers\Api\ProjectFileController;
 use Illuminate\Http\Request;
@@ -46,5 +47,14 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/projects/{project}/files/{projectFile}', [ProjectFileController::class, 'show']);
     Route::get('/projects/{project}/files/{projectFile}/download', [ProjectFileController::class, 'download']);
     Route::delete('/projects/{project}/files/{projectFile}', [ProjectFileController::class, 'destroy']);
+
+    Route::scopeBindings()->group(function () {
+        Route::get('/projects/{project}/conversations', [ConversationController::class, 'index']);
+        Route::post('/projects/{project}/conversations', [ConversationController::class, 'store']);
+        Route::get('/projects/{project}/conversations/{conversation}', [ConversationController::class, 'show']);
+        Route::patch('/projects/{project}/conversations/{conversation}', [ConversationController::class, 'update']);
+        Route::delete('/projects/{project}/conversations/{conversation}', [ConversationController::class, 'destroy']);
+        Route::post('/projects/{project}/conversations/{conversation}/messages', [ConversationController::class, 'storeMessage']);
+    });
 
 });
